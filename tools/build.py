@@ -25,7 +25,7 @@ for w in works:
         wide.resize((192, 108), Image.LANCZOS).filter(ImageFilter.GaussianBlur(4)).save(out / f"{s['img']}-soft.webp", quality=70, method=6)
         card.resize((800, 1200), Image.LANCZOS).save(out / f"{s['img']}-card.webp", quality=80, method=6)
 
-text = ''.join((R / f).read_text() for f in ('works.json', 'index.html', 'gothic-library/index.html') if (R / f).exists()) + ''.join(re.findall(r"'([^'\n]*[\u4e00-\u9fff][^'\n]*)'", (R / 'main.js').read_text()))
+text = ''.join((R / f).read_text() for f in ('works.json', 'index.html') if (R / f).exists()) + ''.join(re.findall(r"'([^'\n]*[\u4e00-\u9fff][^'\n]*)'", (R / 'main.js').read_text()))
 text = ''.join(sorted(set(re.sub(r'\s', '', text)))) + ' ，。、；：？！“”‘’（）《》…—'
 
 def cut(font, chars, name):
