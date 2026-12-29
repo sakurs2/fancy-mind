@@ -2,7 +2,7 @@
 
 AI 作品合集站，纯静态。要同时能放在 GitHub Pages 的 `/fancy-mind/` 子路径和国内服务器的根目录，所以**所有路径都写相对路径**。
 
-- 本地预览：`python3 -m http.server 5388 --bind 127.0.0.1`
+- 本地预览：`python3 tools/preview.py`，打开 http://127.0.0.1:5388/ 。它把 `/gothic-library/` 指到 `../gothic-library/web/dist`，所以作品改完要先在那边重新打包。
 - 加作品：成品放进新文件夹 → 宣传图放 `art/<id>/<名>-wide.png`（16:9）和 `<名>-card.png`（2:3）→ 在 `works.json` 加一条 → 跑 `python tools/build.py`（出 webp 和字体子集；改了任何文字也要跑，否则新字会掉回系统字体）。
 - 一个作品时，一块玻璃片原地翻转，轮换它自己的几张图；三个及以上自动排成转盘，每个作品用第一张图。
 - 性能约束：静止时不跑逐帧脚本；动效只用 transform 和 opacity；背景的虚焦图是预先模糊好的小图，不要用 CSS blur；大图等翻转结束再叠。
