@@ -36,8 +36,8 @@ function draw() {
     cards.forEach((c, i) => { let d = mod(i - pos + N / 2) - N / 2; const deg = d * step, rad = deg * Math.PI / 180, z = Math.cos(rad) - 1; // 位置走圆周，朝向只转一半，两侧的画面才看得见
       c.a.style.transform = `translate3d(${Math.sin(rad) * R}px, 0, ${z * R}px) rotateY(${deg * .5}deg)`; c.turn(deg * .5, (-z * .42).toFixed(3)); c.a.tabIndex = i === mod(goal) ? 0 : -1; });
   } else {
-    const c = cards[0], base = Math.floor(pos + 1e-6), f = pos - base; c.a.style.transform = `rotateY(${f * 360}deg)`;
-    c.show(c.front, f >= .5 ? mod(base + 1) : jump?.at === base ? jump.img : mod(base)); c.show(c.back, mod(base + 1)); c.turn(f * 360, 0);
+    const c = cards[0], base = Math.floor(pos + 1e-6), f = pos - base; c.a.style.transform = `rotateY(${f * -360}deg)`; // 负号：往左拖，正面就往左转，跟手
+    c.show(c.front, f >= .5 ? mod(base + 1) : jump?.at === base ? jump.img : mod(base)); c.show(c.back, mod(base + 1)); c.turn(f * -360, 0);
   }
 }
 
