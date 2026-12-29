@@ -55,7 +55,7 @@ async function project(i) {
 /* 文字和目录 */
 let told = null;
 function tell(w) {
-  if (told === w) return; const put = () => { $('title').textContent = w.title; $('line').textContent = w.line; $('note').textContent = w.note ?? ''; $('enter').textContent = w.enter; $('enter').href = w.href; if (!ringMode) { cards[0].a.href = w.href; cards[0].a.setAttribute('aria-label', w.enter); } $('about').classList.remove('swap'); };
+  if (told === w) return; const put = () => { $('title').textContent = w.title; $('line').textContent = w.line; $('enter').textContent = w.enter; $('enter').href = w.href; if (!ringMode) { cards[0].a.href = w.href; cards[0].a.setAttribute('aria-label', w.enter); } $('about').classList.remove('swap'); };
   if (told) { $('about').classList.add('swap'); setTimeout(put, 350); } else put(); told = w;
 }
 const picks = frames.map((f, i) => { const b = el('button', '', { type: 'button', textContent: f.name }); b.onclick = () => go(goal + near(i)); return b; });

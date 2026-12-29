@@ -9,7 +9,6 @@ from pathlib import Path
 from PIL import Image, ImageFilter
 from fontTools import subset
 from fontTools.ttLib import TTFont
-from fontTools.varLib import instancer
 
 R = Path(__file__).resolve().parent.parent
 works = json.loads((R / 'works.json').read_text())
@@ -35,6 +34,6 @@ def cut(font, chars, name):
     subset.save_font(font, R / 'fonts' / name, o)
 
 cut(TTFont(R / 'art/ZhuqueFangsong-Regular.ttf'), text, 'text.woff2')
-cut(instancer.instantiateVariableFont(TTFont(R / 'art/Kalnia.ttf'), {'wdth': 100, 'wght': 400}), 'fancy-mind', 'mark.woff2')
+cut(TTFont(R / 'art/FleurDeLeah-Regular.ttf'), 'Fancy Mind', 'mark.woff2')
 
 for f in sorted([*R.glob('covers/*/*'), *R.glob('fonts/*.woff2')]): print(f"{f.stat().st_size / 1e3:7.1f} KB  {f.relative_to(R)}")

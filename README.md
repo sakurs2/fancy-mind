@@ -6,4 +6,4 @@
 - `works.json`：作品清单
 - 其余每个文件夹是一个作品，对应首页下的一个子页面
 
-字体：朱雀仿宋（璇玑造字）、Kalnia，均为 SIL OFL 1.1，许可文件在 `fonts/`。
+字体：朱雀仿宋（璇玑造字）、Fleur De Leah，均为 SIL OFL 1.1，许可文件在 `fonts/`。

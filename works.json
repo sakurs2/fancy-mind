@@ -4,7 +4,6 @@
     "title": "星穹书院",
     "line": "一座可以走进去逛的哥特书院。藏书厅、星象厅和彩窗大教堂连在一起，钟楼到点会敲钟。",
     "enter": "进入书院",
-    "note": "请用电脑打开，浏览器需要新版 Chrome、Edge 或 Safari。",
     "href": "gothic-library/",
     "slides": [
       { "img": "cathedral", "name": "大教堂", "tint": "#2b2f55" },
