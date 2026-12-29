@@ -65,7 +65,7 @@ h1 { font: 400 28px/1.2 Kalnia, Georgia, serif; letter-spacing: -.01em }
 .about > * { transition: opacity .35s }
 .about a { pointer-events: auto }
 h2 { font-weight: 400; font-size: clamp(44px, 5vw, 84px); line-height: 1.12; letter-spacing: .02em; margin-bottom: .22em; white-space: nowrap }
-.enter { display: inline-block; margin: 20px 0 12px; padding: 7px 26px 8px; font-size: 20px; text-decoration: none; color: #2a2620; background: var(--label); border-radius: 2px; transition: background .2s }
+.enter { display: inline-block; margin: 20px 0 12px; padding: 7px 26px 8px; font-size: 20px; text-decoration: none; color: #2a2620; background: var(--label); border-radius: 2px; transition: background .2s, opacity .35s }
 .enter:hover { background: var(--lamp) }
 .note { font-size: 16px; line-height: 1.6 }
 .picks { position: fixed; z-index: 2; right: var(--pad); bottom: var(--pad); display: flex; flex-direction: column; align-items: flex-start; gap: 14px }
