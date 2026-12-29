@@ -1,16 +1,17 @@
 [
   {
     "id": "gothic-library",
-    "title": "星穹书院",
+    "title": "星穹书院", "titleEn": "Astral Academy",
     "line": "一座可以走进去逛的哥特书院。藏书厅、星象厅和彩窗大教堂连在一起，钟楼到点会敲钟。",
-    "enter": "进入书院",
+    "lineEn": "A Gothic academy you can walk through, from the library and the domed observatory to a stained-glass cathedral. The tower bell rings on the hour.",
+    "enter": "进入书院", "enterEn": "Walk in",
     "href": "gothic-library/",
     "slides": [
-      { "img": "cathedral", "name": "大教堂", "tint": "#2b2f55" },
-      { "img": "star", "name": "星象厅", "tint": "#16383b" },
-      { "img": "hall", "name": "藏书厅", "tint": "#3a2a1c" },
-      { "img": "tower", "name": "钟楼", "tint": "#4a3050" },
-      { "img": "night", "name": "入夜", "tint": "#101d3d" }
+      { "img": "cathedral", "name": "大教堂", "nameEn": "Cathedral", "tint": "#2b2f55" },
+      { "img": "star", "name": "星象厅", "nameEn": "Observatory", "tint": "#16383b" },
+      { "img": "hall", "name": "藏书厅", "nameEn": "Library", "tint": "#3a2a1c" },
+      { "img": "tower", "name": "钟楼", "nameEn": "Clock tower", "tint": "#4a3050" },
+      { "img": "night", "name": "入夜", "nameEn": "Nightfall", "tint": "#101d3d" }
     ]
   }
 ]

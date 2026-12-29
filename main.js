@@ -3,11 +3,15 @@
 //   三个及以上：排成转盘，每个作品一块。
 // 静止时不跑任何逐帧脚本，只有翻转和拖动时才用 requestAnimationFrame。
 const $ = id => document.getElementById(id), still = matchMedia('(prefers-reduced-motion: reduce)');
+// 语言：先看上次选的（和作品共用 localStorage 的 fm-lang），再看浏览器。works.json 里带 En 后缀的是英文
+const WORDS = { zh: { play: '自动播放', pause: '暂停播放', repo: 'GitHub 仓库', pick: '选择幻灯片', swap: 'Switch to English' }, en: { play: 'Play', pause: 'Pause', repo: 'GitHub repository', pick: 'Choose a slide', swap: '切换到中文' } };
+let L = null; try { L = localStorage.getItem('fm-lang'); } catch {} if (!WORDS[L]) L = /^zh/i.test(navigator.language) ? 'zh' : 'en';
+const loc = (o, k) => (L === 'en' && o[k + 'En']) || o[k];
 const HOLD = 6500, TURN = 1500;
 const rest = () => new Promise(done => { const f = () => raf ? setTimeout(f, 60) : done(); f(); });
-const works = await (await fetch('works.json')).json();
+const works = await (await fetch(document.querySelector('link[href^="works.json"]').href)).json();
 const ringMode = works.length > 2;
-const frames = works.length === 1 ? works[0].slides.map(s => ({ ...s, work: works[0] })) : works.map(w => ({ ...w.slides[0], name: w.title, work: w }));
+const frames = works.length === 1 ? works[0].slides.map(s => ({ ...s, work: works[0] })) : works.map(w => ({ ...w.slides[0], name: w.title, nameEn: w.titleEn, work: w }));
 const N = frames.length, mod = i => ((i % N) + N) % N, cover = (f, k) => `covers/${f.work.id}/${f.img}-${k}.webp`;
 const el = (tag, cls, props) => Object.assign(document.createElement(tag), { className: cls ?? '' }, props);
 const wideSize = Math.max(innerWidth, innerHeight * 16 / 9) * Math.min(devicePixelRatio, 2) > 1900 && innerWidth > 860 && !navigator.connection?.saveData ? 2560 : 1600;
@@ -22,10 +26,10 @@ function slide(list) {
     return { f, imgs, sheen, tag, dim, now: -1 };
   };
   const front = face(false), back = face(true); a.append(front.f, back.f, ...'lrtb'.split('').map(s => el('i', 'rim ' + s)));
-  const show = (s, i) => { if (s.now === i) return; s.imgs.forEach((m, k) => m.classList.toggle('on', k === i)); if (s.tag) s.tag.textContent = list[i].name; s.now = i; };
+  const show = (s, i) => { if (s.now === i) return; s.imgs.forEach((m, k) => m.classList.toggle('on', k === i)); if (s.tag) s.tag.textContent = loc(list[i], 'name'); s.now = i; };
   return { a, front, back, show, turn(deg, dim) { for (const s of [front, back]) { s.sheen.style.transform = `translateX(${(((deg % 180) + 270) % 180 - 90) * .9}%)`; s.dim.style.opacity = dim; } } };
 }
-const cards = ringMode ? frames.map(f => { const s = slide([f]); s.show(s.front, 0); s.show(s.back, 0); s.a.href = f.work.href; s.a.setAttribute('aria-label', f.work.enter); s.a.style.setProperty('--tint', f.tint); return s; }) : [slide(frames)];
+const cards = ringMode ? frames.map(f => { const s = slide([f]); s.show(s.front, 0); s.show(s.back, 0); s.a.href = f.work.href; s.a.setAttribute('aria-label', loc(f.work, 'enter')); s.a.style.setProperty('--tint', f.tint); return s; }) : [slide(frames)];
 $('ring').append(...cards.map(c => c.a));
 const LEAN = ringMode ? [3, -3] : [2, innerWidth > 860 ? -13 : -9]; $('tilt').style.transform = `rotateX(${LEAN[0]}deg) rotateY(${LEAN[1]}deg)`;
 
@@ -55,10 +59,10 @@ async function project(i) {
 /* 文字和目录 */
 let told = null;
 function tell(w) {
-  if (told === w) return; const put = () => { $('title').textContent = w.title; $('line').textContent = w.line; $('enter').textContent = w.enter; $('enter').href = w.href; if (!ringMode) { cards[0].a.href = w.href; cards[0].a.setAttribute('aria-label', w.enter); } $('about').classList.remove('swap'); };
+  if (told === w) return; const put = () => { for (const k of ['title', 'line', 'enter']) $(k).textContent = loc(w, k); $('enter').href = w.href; if (!ringMode) { cards[0].a.href = w.href; cards[0].a.setAttribute('aria-label', loc(w, 'enter')); } $('about').classList.remove('swap'); };
   if (told) { $('about').classList.add('swap'); setTimeout(put, 350); } else put(); told = w;
 }
-const picks = frames.map((f, i) => { const b = el('button', '', { type: 'button', textContent: f.name }); b.onclick = () => go(goal + near(i)); return b; });
+const picks = frames.map((f, i) => { const b = el('button', '', { type: 'button', textContent: loc(f, 'name') }); b.onclick = () => go(goal + near(i)); return b; });
 $('picks').append(...picks);
 const near = i => { let d = mod(i - goal); return ringMode && d > N / 2 ? d - N : d; };
 
@@ -75,7 +79,7 @@ function go(to, ms = TURN) {
   raf = requestAnimationFrame(step);
 }
 function wait() { clearTimeout(timer); if (paused || held || hover || document.hidden || raf || N < 2) return; const next = frames[mod(goal + 1)]; new Image().src = cover(next, wideSize); timer = setTimeout(() => go(goal + 1), HOLD); }
-const label = () => { $('play').textContent = paused ? '自动播放' : '暂停播放'; };
+const label = () => { $('play').textContent = WORDS[L][paused ? 'play' : 'pause']; };
 $('play').onclick = () => { paused = !paused; label(); paused ? clearTimeout(timer) : go(goal + 1); }; label();
 document.addEventListener('visibilitychange', wait);
 
@@ -95,4 +99,12 @@ cards.forEach((c, i) => {
 addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d && !e.altKey && !e.metaKey && !e.ctrlKey) go(Math.round(goal) + d); });
 addEventListener('resize', draw);
 
-draw(); settle(0); go(0, 1700);
+/* 切换语言 */
+function speak() {
+  const w = WORDS[L]; document.documentElement.lang = L === 'en' ? 'en' : 'zh-CN'; label(); picks.forEach((b, i) => b.textContent = loc(frames[i], 'name'));
+  cards.forEach((c, i) => { const f = ringMode ? frames[i] : frames[c.front.now]; if (f) c.front.tag.textContent = loc(f, 'name'); if (ringMode) c.a.setAttribute('aria-label', loc(f.work, 'enter')); });
+  for (const [id, t] of [['repo', w.repo], ['lang', w.swap]]) { $(id).title = t; $(id).setAttribute('aria-label', t); } $('nav').setAttribute('aria-label', w.pick); if (told) { const t = told; told = null; tell(t); }
+}
+$('lang').onclick = () => { L = L === 'en' ? 'zh' : 'en'; try { localStorage.setItem('fm-lang', L); } catch {} speak(); };
+
+draw(); speak(); settle(0); go(0, 1700);

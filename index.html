@@ -4,21 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>fancy-mind</title>
-<meta name="description" content="作品合集">
+<meta name="description" content="作品合集 A collection of things made with AI">
 <meta name="theme-color" content="#1b2036">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preload" href="works.json" as="fetch" crossorigin>
-<link rel="preload" href="fonts/text.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/mark.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=6fba9164">
-<script type="module" src="main.js?v=3126a57e"></script>
+<link rel="preload" href="works.json?v=9a11b042" as="fetch" crossorigin>
+<link rel="preload" href="fonts/text.woff2?v=b33354ed" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/mark.woff2?v=0f5791de" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=eed59d71">
+<script type="module" src="main.js?v=4b3776eb"></script>
 </head>
 <body>
 <div class="screen" id="screen" aria-hidden="true"></div>
 
 <header>
   <h1>Fancy Mind</h1>
-  <a class="repo" href="https://github.com/sakurs2/fancy-mind" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+  <div class="tools">
+  <button type="button" id="lang"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg></button>
+  <a id="repo" href="https://github.com/sakurs2/fancy-mind" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+  </div>
 </header>
 
 <main>
@@ -30,12 +33,12 @@
     <a class="enter" id="enter"></a>
   </section>
 
-  <nav class="picks" aria-label="选择幻灯片">
+  <nav class="picks" id="nav">
     <div id="picks"></div>
     <button type="button" id="play"></button>
   </nav>
 </main>
 
-<noscript><p class="plain">这个页面的转盘需要 JavaScript。也可以直接打开：<a href="gothic-library/">星穹书院</a></p></noscript>
+<noscript><p class="plain">这个页面的转盘需要 JavaScript。也可以直接打开：<a href="gothic-library/">星穹书院</a><br>The slides need JavaScript. You can also open <a href="gothic-library/">Astral Academy</a> directly.</p></noscript>
 </body>
 </html>

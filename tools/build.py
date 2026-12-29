@@ -26,7 +26,7 @@ for w in works:
         card.resize((800, 1200), Image.LANCZOS).save(out / f"{s['img']}-card.webp", quality=80, method=6)
 
 text = ''.join((R / f).read_text() for f in ('works.json', 'index.html') if (R / f).exists()) + ''.join(re.findall(r"'([^'\n]*[\u4e00-\u9fff][^'\n]*)'", (R / 'main.js').read_text()))
-text = ''.join(sorted(set(re.sub(r'\s', '', text)))) + ' ，。、；：？！“”‘’（）《》…—'
+text = ''.join(sorted(set(re.sub(r'\s', '', text)))) + __import__('string').printable.strip() + ' ，。、；：？！“”‘’（）《》…—'
 
 def cut(font, chars, name):
     o = subset.Options(); o.flavor = 'woff2'; o.layout_features = ['*']

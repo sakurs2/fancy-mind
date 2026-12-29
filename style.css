@@ -1,5 +1,5 @@
-@font-face { font-family: Zhuque; src: url(fonts/text.woff2) format('woff2'); font-display: swap }
-@font-face { font-family: Fleur; src: url(fonts/mark.woff2) format('woff2'); font-display: swap }
+@font-face { font-family: Zhuque; src: url(fonts/text.woff2?v=b33354ed) format('woff2'); font-display: swap }
+@font-face { font-family: Fleur; src: url(fonts/mark.woff2?v=0f5791de) format('woff2'); font-display: swap }
 @property --tint { syntax: '<color>'; inherits: true; initial-value: #1b2036 }
 
 :root {
@@ -36,9 +36,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 header { position: fixed; z-index: 2; top: 0; left: 0; right: 0; padding: calc(var(--pad) * .7) var(--pad) }
 h1 { width: max-content; font: 400 clamp(56px, 3.6vw, 92px)/1 Fleur, 'Snell Roundhand', cursive }
 
-.repo { position: absolute; right: calc(var(--pad) - 10px); top: calc(var(--pad) * .7); padding: 10px; line-height: 0; transition: color .2s }
-.repo svg { width: clamp(32px, 1.7vw, 42px); height: auto }
-.repo:hover { color: var(--lamp) }
+.tools { position: absolute; right: calc(var(--pad) - 10px); top: calc(var(--pad) * .7); display: flex; gap: 6px }
+.tools > * { padding: 10px; line-height: 0; transition: color .2s }
+.tools svg { width: clamp(32px, 1.7vw, 42px); height: auto }
+.tools > :hover { color: var(--lamp) }
 
 /* 幻灯片 */
 .stage { position: fixed; inset: 0 0 8svh; perspective: 1500px; display: grid; place-items: center; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none }
@@ -85,7 +86,7 @@ h2 { font-weight: 400; font-size: clamp(44px, 5vw, 84px); line-height: 1.12; let
 @media (max-width: 860px), (max-aspect-ratio: 1/1) {
   :root { --h: min(48svh, 118vw); --thick: 2px; font-size: 17px }
   .stage { inset: 62px 0 auto; height: calc(var(--h) + 36px); perspective: 1000px }
-  h1 { font-size: 46px } .repo svg { width: 28px }
+  h1 { font-size: 46px } .tools { gap: 0 } .tools svg { width: 28px }
   .screen::after { background: linear-gradient(to top, color-mix(in srgb, var(--tint) 97%, transparent) 30%, color-mix(in srgb, var(--tint) 45%, transparent) 58%, color-mix(in srgb, var(--tint) 60%, transparent)) }
   .about { right: var(--pad); width: auto; bottom: calc(var(--pad) + 46px + env(safe-area-inset-bottom)) }
   h2 { font-size: clamp(34px, 10.5vw, 60px) } .about p { line-height: 1.6 } .enter { margin: 12px 0 0 }
