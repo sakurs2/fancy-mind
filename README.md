@@ -7,9 +7,8 @@
 </picture>
 </p>
 
-[![在线体验](https://img.shields.io/badge/在线体验-打开网站-2b2f55?style=flat-square)](https://sakurs2.github.io/fancy-mind/)
-[![最近更新](https://img.shields.io/github/last-commit/sakurs2/fancy-mind?style=flat-square&label=最近更新&color=7a5c8e)](https://github.com/sakurs2/fancy-mind/commits/main)
-[![Stars](https://img.shields.io/github/stars/sakurs2/fancy-mind?style=flat-square&label=Stars&color=c08a3e)](https://github.com/sakurs2/fancy-mind/stargazers)
+[![Live site](https://img.shields.io/badge/live-site-2b2f55?style=flat-square)](https://sakurs2.github.io/fancy-mind/)
+[![Last commit](https://img.shields.io/github/last-commit/sakurs2/fancy-mind?style=flat-square&color=7a5c8e)](https://github.com/sakurs2/fancy-mind/commits/main)
 <br>
 ![three.js](https://img.shields.io/badge/three.js-000000?style=flat-square&logo=threedotjs&logoColor=white)
 ![WebGPU](https://img.shields.io/badge/WebGPU-005a9c?style=flat-square&logo=webgpu&logoColor=white)
@@ -21,10 +20,10 @@
 
 <div align="center">
 
-### [星穹书院](https://sakurs2.github.io/fancy-mind/gothic-library/)
+### [Astral Academy](https://sakurs2.github.io/fancy-mind/gothic-library/)
 
-一座可以走进去逛的哥特书院，藏书厅、星象厅和彩窗大教堂连在一起，钟楼到点会敲钟。
+A Gothic academy you can walk through in your browser, from the library and the domed observatory to a stained-glass cathedral, with a tower bell that rings on the hour.
 
-<a href="https://sakurs2.github.io/fancy-mind/gothic-library/"><img src="readme/gothic-library.webp" width="100%" alt="星穹书院：星象厅、彩窗大教堂、黄昏的钟楼、藏书厅"></a>
+<a href="https://sakurs2.github.io/fancy-mind/gothic-library/"><img src="readme/gothic-library.webp" width="100%" alt="Astral Academy: the observatory, the cathedral, the bell tower at dusk and the library"></a>
 
 </div>
