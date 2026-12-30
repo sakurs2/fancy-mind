@@ -3,6 +3,7 @@
 AI 作品合集站，纯静态。要同时能放在 GitHub Pages 的 `/fancy-mind/` 子路径和国内服务器的根目录，所以**所有路径都写相对路径**。
 
 - 本地预览：`python3 tools/preview.py`，打开 http://127.0.0.1:5388/ 。作品改完：在 `../gothic-library/web` 里打包，回来跑 `tools/sync.sh`，再提交推送，GitHub Pages 自动更新。
+- 两处线上：GitHub Pages 靠推送自动更新；自己的服务器 https://sakurs2.com/ 推送后再跑一次 `tools/deploy.sh`。服务器根目录里还有博客 `blogs/` 和旧文章跳转页，脚本只增改、不删除。
 - 加作品：成品放进新文件夹 → 宣传图放 `art/<id>/<名>-wide.png`（16:9）和 `<名>-card.png`（2:3）→ 在 `works.json` 加一条 → 跑 `python tools/build.py`（出 webp 和字体子集；改了任何文字也要跑，否则新字会掉回系统字体）。
 - 仓库首页 `README.md` 全用英文，不放 star 数徽章；每个作品一条分割线，下面是居中的标题、一句话介绍、四合一宣传图。选四张最有标志性的画面放 `art/<id>/readme-1..4.png`，跑 `python tools/readme.py` 拼图。首页的程序文件说明写在本文件，不放 README。
 - 一个作品时，一块玻璃片原地翻转，轮换它自己的几张图；三个及以上自动排成转盘，每个作品用第一张图。
